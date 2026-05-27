@@ -2,6 +2,8 @@ import { ImagePlaceholder, useSlidePageNumber } from '@open-slide/core';
 import type { DesignSystem, Page, SlideMeta, SlideTransition } from '@open-slide/core';
 import svnLogo from '@assets/Apache_Subversion_logo.svg.png';
 import closingVisual from '@assets/visualization.png';
+import branchTagVisual from '@assets/slide-10.png';
+import svnGitVisual from '@assets/slide-16.png';
 
 export const design: DesignSystem = {
   palette: {
@@ -232,6 +234,30 @@ const MiniIcon = ({ label, children }: { label: string; children: React.ReactNod
   </div>
 );
 
+const InfoBlock = ({
+  title,
+  children,
+  width = 760,
+}: {
+  title: string;
+  children: React.ReactNode;
+  width?: number;
+}) => (
+  <div
+    style={{
+      width,
+      minHeight: 246,
+      border: `3px solid ${ink}`,
+      borderRadius: 28,
+      background: '#F4F1EA',
+      padding: '34px 40px',
+    }}
+  >
+    <div style={{ fontSize: 30, fontWeight: 900, color: blue, marginBottom: 22 }}>{title}</div>
+    {children}
+  </div>
+);
+
 const CodeBox = ({ children }: { children: React.ReactNode }) => (
   <pre
     style={{
@@ -356,20 +382,20 @@ SectionOverview.transition = breath;
 const WhatIsSvn: Page = () => (
   <PageShell>
     <h1 style={{ ...titleStyle, fontSize: 138, width: 880 }}>SVN là gì?</h1>
-    <p
-      style={{
-        position: 'absolute',
-        right: 108,
-        top: 184,
-        width: 690,
-        fontSize: 38,
-        lineHeight: 1.5,
-        textAlign: 'right',
-        color: muted,
-      }}
-    >
-      Apache Subversion là hệ thống quản lý phiên bản tập trung, dùng để lưu lịch sử thay đổi mã nguồn theo Revision.
-    </p>
+    <div style={{ position: 'absolute', left: 126, right: 126, top: 390, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 44 }}>
+      <InfoBlock title="Khái niệm SVN">
+        <p style={{ margin: 0, fontSize: 32, lineHeight: 1.45, color: ink, fontWeight: 700 }}>
+          Apache Subversion là hệ thống quản lý phiên bản tập trung, dùng để lưu lịch sử thay đổi mã nguồn theo Revision.
+        </p>
+      </InfoBlock>
+      <InfoBlock title="Vai trò trong phát triển phần mềm">
+        <div style={{ display: 'grid', gap: 14, fontSize: 31, lineHeight: 1.35, color: ink, fontWeight: 700 }}>
+          <div>Quản lý lịch sử thay đổi source code</div>
+          <div>Đồng bộ mã nguồn giữa các thành viên</div>
+          <div>Khôi phục dữ liệu khi xảy ra lỗi</div>
+        </div>
+      </InfoBlock>
+    </div>
     <div style={{ position: 'absolute', left: 126, bottom: 138, display: 'flex', gap: 58 }}>
       <MiniIcon label="Theo dõi">
         <svg width="54" height="54" viewBox="0 0 54 54">
@@ -497,6 +523,46 @@ const WorkFlow: Page = () => (
 const SectionBranchTag: Page = () => <Divider chapter="03" title="Branch & Tag" />;
 SectionBranchTag.transition = breath;
 
+const BranchTagIntro: Page = () => (
+  <PageShell>
+    <h1 style={{ ...titleStyle, fontSize: 118, width: 820 }}>
+      Branch
+      <br />
+      & Tag
+    </h1>
+    <div
+      style={{
+        position: 'absolute',
+        right: 108,
+        top: 180,
+        width: 760,
+        height: 430,
+        border: `3px solid ${ink}`,
+        borderRadius: 32,
+        overflow: 'hidden',
+        background: '#F4F1EA',
+      }}
+    >
+      <img src={branchTagVisual} alt="Sơ đồ branch và tag trong SVN" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+    </div>
+    <p
+      style={{
+        position: 'absolute',
+        left: 126,
+        bottom: 120,
+        width: 960,
+        fontSize: 36,
+        lineHeight: 1.5,
+        color: muted,
+        textAlign: 'left',
+      }}
+    >
+      Trong quá trình phát triển phần mềm, việc quản lý mã nguồn không chỉ dừng lại ở lưu trữ lịch sử thay đổi mà còn cần hỗ trợ phát
+      triển nhiều chức năng song song. SVN cung cấp hai cơ chế quan trọng là Branch và Tag để hỗ trợ quản lý phiên bản hiệu quả hơn.
+    </p>
+  </PageShell>
+);
+
 const BranchSlide: Page = () => (
   <PageShell>
     <h1 style={{ ...titleStyle, fontSize: 150 }}>Branch</h1>
@@ -612,6 +678,39 @@ const ResolveFlow: Page = () => (
 const SectionCompare: Page = () => <Divider chapter="05" title="SVN vs Git" />;
 SectionCompare.transition = breath;
 
+const SvnGitIntro: Page = () => (
+  <PageShell>
+    <h1 style={{ ...titleStyle, fontSize: 112, width: 740 }}>
+      SVN vs Git
+    </h1>
+    <div
+      style={{
+        position: 'absolute',
+        right: 108,
+        top: 310,
+        width: 760,
+        height: 430,
+        border: `3px solid ${ink}`,
+        borderRadius: 32,
+        overflow: 'hidden',
+        background: '#F4F1EA',
+      }}
+    >
+      <img src={svnGitVisual} alt="Minh họa SVN và Git" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+    </div>
+    <div style={{ position: 'absolute', left: 126, top: 320, width: 620, display: 'grid', gap: 16 }}>
+      <p style={{ margin: 0, fontSize: 32, lineHeight: 1.42, color: muted }}>
+        Trong lĩnh vực phát triển phần mềm hiện nay, SVN và Git là hai hệ thống quản lý phiên bản phổ biến được sử dụng để quản lý
+        source code và hỗ trợ làm việc nhóm.
+      </p>
+      <p style={{ margin: 0, fontSize: 32, lineHeight: 1.42, color: muted }}>
+        Tuy nhiên, SVN sử dụng mô hình quản lý phiên bản tập trung (CVCS), trong khi Git hoạt động theo mô hình phân tán (DVCS).
+      </p>
+      
+    </div>
+  </PageShell>
+);
+
 const CompareTable: Page = () => (
   <PageShell>
     <h1 style={{ ...titleStyle, fontSize: 112 }}>SVN vs Git</h1>
@@ -696,12 +795,14 @@ export default [
   CommitRevert,
   WorkFlow,
   SectionBranchTag,
+  BranchTagIntro,
   BranchSlide,
   TagSlide,
   SectionConflict,
   ConflictCause,
   ResolveFlow,
   SectionCompare,
+  SvnGitIntro,
   CompareTable,
   Closing,
   Thanks,
