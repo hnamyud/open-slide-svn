@@ -1,9 +1,9 @@
 import { ImagePlaceholder, useSlidePageNumber } from '@open-slide/core';
 import type { DesignSystem, Page, SlideMeta, SlideTransition } from '@open-slide/core';
-import svnLogo from '@assets/Apache_Subversion_logo.svg.png';
-import closingVisual from '@assets/visualization.png';
-import branchTagVisual from '@assets/slide-10.png';
-import svnGitVisual from '@assets/slide-16.png';
+import svnLogo from './assets/Apache_Subversion_logo.svg.png';
+import closingVisual from './assets/visualization.png';
+import branchTagVisual from './assets/slide-10.png';
+import svnGitVisual from './assets/slide-16.png';
 
 export const design: DesignSystem = {
   palette: {
